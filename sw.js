@@ -1,5 +1,5 @@
 /* English Majlis: offline support. Change the version when you upload a new game file. */
-const CACHE = 'english-majlis-v3';
+const CACHE = 'svc-speaking-majlis-v1-' + self.registration.scope;
 const CORE = ['./', './index.html', './words.txt', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('svc-speaking-majlis-') && k.endsWith(self.registration.scope) && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
